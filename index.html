@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="プロフィール画像に風船や星を飛ばして誕生日をお祝いするブラウザアプリ"
+    />
+    <title>Birthday Flight</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="hero__mark" aria-hidden="true">🎈</div>
+        <div>
+          <p class="eyebrow">BIRTHDAY FLIGHT</p>
+          <h1>今日は、みんなで空を飛ばそう。</h1>
+          <p class="hero__copy">
+            プロフィールのスクリーンショットに、風船や星を飛ばしてお祝いできます。
+          </p>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="control-panel" aria-labelledby="control-title">
+          <div class="section-heading">
+            <span>つくる</span>
+            <h2 id="control-title">お祝いを準備</h2>
+          </div>
+
+          <div class="form-step">
+            <div class="step-label">
+              <span class="step-number">1</span>
+              <div>
+                <h3>背景画像</h3>
+                <p>Xのプロフィールなどのスクリーンショット</p>
+              </div>
+            </div>
+            <label class="file-picker" for="background-input">
+              <span class="file-picker__icon" aria-hidden="true">＋</span>
+              <span>
+                <strong id="background-file-label">画像を選択</strong>
+                <small>PNG・JPEG・WebP</small>
+              </span>
+              <input
+                id="background-input"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+              />
+            </label>
+          </div>
+
+          <fieldset class="form-step celebration-fieldset">
+            <legend class="step-label">
+              <span class="step-number">2</span>
+              <span>
+                <strong>飛ばすもの</strong>
+                <small>好きなお祝いを選んでください</small>
+              </span>
+            </legend>
+
+            <div class="choice-grid">
+              <label class="choice-card">
+                <input type="radio" name="celebration" value="balloon" checked />
+                <span class="choice-card__emoji" aria-hidden="true">🎈</span>
+                <span>風船</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="celebration" value="star" />
+                <span class="choice-card__emoji" aria-hidden="true">⭐</span>
+                <span>星</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="celebration" value="snow" />
+                <span class="choice-card__emoji" aria-hidden="true">●</span>
+                <span>雪</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="celebration" value="confetti" />
+                <span class="choice-card__emoji" aria-hidden="true">🎊</span>
+                <span>紙吹雪</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="celebration" value="heart" />
+                <span class="choice-card__emoji" aria-hidden="true">💗</span>
+                <span>ハート</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="celebration" value="feather" />
+                <span class="choice-card__emoji" aria-hidden="true">🪶</span>
+                <span>羽根</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="celebration" value="rock" />
+                <span class="choice-card__emoji" aria-hidden="true">🪨</span>
+                <span>岩</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="celebration" value="ember" />
+                <span class="choice-card__emoji" aria-hidden="true">🔥</span>
+                <span>火の粉</span>
+              </label>
+              <label class="choice-card choice-card--birthday">
+                <input type="radio" name="celebration" value="birthday" />
+                <span class="choice-card__emoji" aria-hidden="true">🎉</span>
+                <span>HAPPY BIRTHDAY</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="celebration" value="custom" />
+                <span class="choice-card__emoji" aria-hidden="true">🖼️</span>
+                <span>好きな画像</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="custom-image-section" class="custom-image" hidden>
+            <label class="file-picker file-picker--compact" for="custom-input">
+              <span class="file-picker__icon" aria-hidden="true">＋</span>
+              <span>
+                <strong id="custom-file-label">飛ばす画像を選択</strong>
+                <small>透過PNG・WebPがおすすめ</small>
+              </span>
+              <input
+                id="custom-input"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+              />
+            </label>
+          </div>
+
+          <fieldset class="form-step motion-fieldset">
+            <legend class="step-label">
+              <span class="step-number">3</span>
+              <span>
+                <strong>飛ばし方</strong>
+                <small>動き方を選んでください</small>
+              </span>
+            </legend>
+
+            <div class="motion-grid">
+              <label class="choice-card motion-card">
+                <input type="radio" name="motion" value="sway-up" checked />
+                <span class="motion-card__icon" aria-hidden="true">〰↑</span>
+                <span><strong>ゆらゆら上昇</strong><small>角度を保って下から上へ</small></span>
+              </label>
+              <label class="choice-card motion-card">
+                <input type="radio" name="motion" value="spin-fall" />
+                <span class="motion-card__icon" aria-hidden="true">↻↓</span>
+                <span><strong>回転して落下</strong><small>右上から回りながら降る</small></span>
+              </label>
+              <label class="choice-card motion-card">
+                <input type="radio" name="motion" value="sway-down" />
+                <span class="motion-card__icon" aria-hidden="true">〰↓</span>
+                <span><strong>ゆらゆら落下</strong><small>角度を保って上から下へ</small></span>
+              </label>
+              <label class="choice-card motion-card">
+                <input type="radio" name="motion" value="spin-up" />
+                <span class="motion-card__icon" aria-hidden="true">↻↑</span>
+                <span><strong>回転して上昇</strong><small>下から垂直に上へ</small></span>
+              </label>
+              <label class="choice-card motion-card">
+                <input type="radio" name="motion" value="spin-left" />
+                <span class="motion-card__icon" aria-hidden="true">←↻</span>
+                <span><strong>回転して左へ</strong><small>右から水平に左へ</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step color-fieldset">
+            <legend class="step-label">
+              <span class="step-number">4</span>
+              <span>
+                <strong>色</strong>
+                <small>カラフルまたは好きな1色を選べます</small>
+              </span>
+            </legend>
+
+            <div class="color-mode-grid">
+              <label class="choice-card color-mode-card">
+                <input type="radio" name="color-mode" value="multi" checked />
+                <span class="color-mode-card__swatches" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+                <span>マルチカラー</span>
+              </label>
+              <label class="choice-card color-mode-card">
+                <input type="radio" name="color-mode" value="single" />
+                <span class="color-mode-card__single" aria-hidden="true"></span>
+                <span>色を選択</span>
+              </label>
+            </div>
+
+            <label id="color-picker-field" class="color-picker-field is-disabled" for="color-input">
+              <span>
+                <strong>飛ばすものの色</strong>
+                <small>「色を選択」を選ぶと変更できます</small>
+              </span>
+              <input id="color-input" type="color" value="#f45b8b" disabled />
+            </label>
+            <p class="color-note">※好きな画像は元画像の色で表示されます。</p>
+          </fieldset>
+
+          <button id="fly-button" class="fly-button" type="button" disabled>
+            <span>飛ばす</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+
+          <p id="status" class="status" role="status" aria-live="polite">
+            まずは背景画像を選んでください
+          </p>
+
+          <aside class="privacy-note">
+            <span aria-hidden="true">🔒</span>
+            <p>
+              <strong>画像は端末内だけで処理されます</strong>
+              サーバーへの送信や保存は行いません。
+            </p>
+          </aside>
+        </section>
+
+        <section class="preview-panel" aria-labelledby="preview-title">
+          <div class="preview-heading">
+            <div>
+              <span>プレビュー</span>
+              <h2 id="preview-title">お祝いステージ</h2>
+            </div>
+            <span id="preview-badge" class="preview-badge">画像を選択してください</span>
+          </div>
+
+          <div id="canvas-frame" class="canvas-frame">
+            <canvas id="celebration-canvas" aria-label="お祝いアニメーションのプレビュー">
+              お使いのブラウザはCanvasに対応していません。
+            </canvas>
+            <div id="empty-state" class="empty-state">
+              <div class="empty-state__art" aria-hidden="true">
+                <span>🎈</span>
+                <span>✨</span>
+                <span>🎂</span>
+              </div>
+              <h3>ここにお祝いが表示されます</h3>
+              <p>プロフィール画像を選ぶと準備完了です。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <p>大切な人の画像や個人情報を共有するときは、本人への配慮を忘れずに。</p>
+        <p>
+          飛ばすものや飛ばし方のアイディアがあるかたは<a
+            href="https://x.com/shoyofilms"
+            target="_blank"
+            rel="noopener noreferrer"
+          >@shoyofilms</a>まで
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
